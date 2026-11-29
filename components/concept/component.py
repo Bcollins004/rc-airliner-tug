@@ -125,21 +125,30 @@ def perforate(face_y, y_dir, x0, x1, z0, z1):
 
 # ------------------------------------------------------------------ pieces --
 def front_section(s=S):
-    """Cab platform, step plate, box, deck over the front axle and the ramps down to the beams."""
+    """Cab platform, step plate, box, deck over the front axle; behind the deck a ramp on each side down
+    to the beams, with a lower floor between them, as on the AST-2."""
     sh = Shell(s)
-    W = P.HALF_W
+    W, B = P.HALF_W, P.OPEN_HALF_W
     xc, yc = P.CAB_X[1], P.CAB_Y[0]
+    lo = P.Z_BOTTOM - 1
     sh.block(P.X_BODY, xc, yc, W, P.Z_BOTTOM, P.Z_LOW, (0, 0, 0, P.CORNER_R))              # under the cab
     sh.block(P.X_BODY, P.X_BOX, -W, yc, P.Z_BOTTOM, P.Z_STEP, (P.CORNER_R, 0, 0, 0))      # step plate
     sh.block(P.X_BOX, xc, -W, yc, P.Z_BOTTOM, P.Z_DECK)                                   # box
-    sh.side([(xc, P.Z_BOTTOM), (P.X_SPLIT, P.Z_BOTTOM), (P.X_SPLIT, P.Z_BEAM), (P.X_RAMP, P.Z_DECK),
-             (xc, P.Z_DECK)], -W, W)                                                     # deck and ramp
-    lo = P.Z_BOTTOM - 1
+    sh.block(xc, P.X_RAMP, -W, W, P.Z_BOTTOM, P.Z_DECK)                                   # deck behind the cab
+    ramp = [(P.X_RAMP, P.Z_BOTTOM), (P.X_SPLIT, P.Z_BOTTOM), (P.X_SPLIT, P.Z_BEAM), (P.X_RAMP, P.Z_DECK)]
+    sh.side(ramp, B, W)                                                                  # ramps
+    sh.side(ramp, -W, -B)
+    sh.block(P.X_RAMP, P.X_SPLIT, -B, B, P.Z_BOTTOM, P.Z_FLOOR)                           # floor between them
     sh.connect(xc - 1, xc + 1, -W + s, yc - s, lo, P.Z_DECK - s)                         # box | deck
     sh.connect(xc - 1, xc + 1, yc + s, W - s, lo, P.Z_LOW - s)                           # cab platform | deck
     sh.connect(P.X_BOX - 1, P.X_BOX + 1, -W + s, yc - s, lo, P.Z_STEP - s)               # step | box
     sh.connect(P.X_BODY + s, P.X_BOX - s, yc - 1, yc + 1, lo, P.Z_STEP - s)              # step | cab platform
     sh.connect(P.X_BOX + s, xc - s, yc - 1, yc + 1, lo, P.Z_LOW - s)                     # box | cab platform
+    sh.connect(P.X_RAMP - 1, P.X_RAMP + 1, -B + s, B - s, lo, P.Z_FLOOR - s)             # deck | floor
+    for y0, y1 in ((B + s, W - s), (-W + s, -B - s)):
+        sh.connect(P.X_RAMP - 1, P.X_RAMP + 1, y0, y1, lo, P.Z_DECK - s)                 # deck | ramp
+    for y0, y1 in ((B - 1, B + 1), (-B - 1, -B + 1)):
+        sh.connect(P.X_RAMP + s, P.X_SPLIT - s, y0, y1, lo, P.Z_FLOOR - s)               # floor | ramp
     for sgn in (1, -1):
         y_in, y_out = P.FRONT_WELL_INNER_Y, W + 5
         ys = (y_in, y_out) if sgn > 0 else (-y_out, -y_in)
@@ -149,32 +158,37 @@ def front_section(s=S):
     # the lift arm passes under the rear wall and rises into this slot
     rise = P.LIFT * (P.X_SPLIT - P.PIVOT_X) / (0 - P.PIVOT_X)
     body = body - box(P.X_SPLIT - 5, P.X_SPLIT + 1, -P.ARM_HALF_W - 5, P.ARM_HALF_W + 5, -1, P.ARM_Z[1] + rise + 5)
-    # perforated panels on both sides under the ramp, and vents in the deck over the box
+    # perforated panels on both sides under the ramps, and vents in the top of the box
     for sgn in (1, -1):
         body = body - perforate(sgn * W, sgn, P.X_RAMP + 20, P.X_SPLIT - 8, P.Z_BOTTOM + 6, P.Z_BEAM - 6)
-    vents = union([box(x, x + 1.8, -P.HALF_W + 12, -P.HALF_W + 52, P.Z_DECK - 3, P.Z_DECK + 1)
-                   for x in np.arange(P.X_BOX + 8, P.X_BOX + 34, 4.0)])
+    vents = union([box(x, x + 1.8, -W + 8, yc - 8, P.Z_DECK - 3, P.Z_DECK + 1)
+                   for x in np.arange(P.X_BOX + 8, xc - 6, 4.0)])
     return tm(body - vents, "front section")
 
 
 def side_beam(s=S):
-    """Right-hand beam: low and perforated along the opening, rising at the rear over the gearmotor,
-    with the lamp box behind the rear wheel."""
+    """Right-hand beam, full width to the body side as on the AST-2: low and perforated along the
+    opening, rising at the rear over the drive; the rear wheel in an arch at the back of the side, the
+    lamp box behind it."""
     sh = Shell(s)
-    y0, y1 = P.OPEN_HALF_W, P.REAR_WHEEL_Y0 - 3
+    y0, W = P.OPEN_HALF_W, P.HALF_W
+    y_arch = P.REAR_WHEEL_Y0 - 3                     # inner wall of the rear wheel's arch
     xr0, xr1 = P.X_RISE
     sh.side([(P.X_SPLIT, P.Z_BOTTOM), (P.X_REAR, P.Z_BOTTOM), (P.X_REAR, P.Z_REAR), (xr1, P.Z_REAR),
-             (xr0, P.Z_BEAM), (P.X_SPLIT, P.Z_BEAM)], y0, y1)
+             (xr0, P.Z_BEAM), (P.X_SPLIT, P.Z_BEAM)], y0, W)
     ex0, ex1 = P.ENDCAP_X
     ez0, ez1 = P.ENDCAP_Z
-    sh.block(ex0, ex1, y1 - 2, P.HALF_W, ez0, ez1, (0, 0, 4, 0))                   # lamp box
+    sh.block(ex0, ex1, y_arch, W, P.Z_BOTTOM, ez1, (0, 0, 4, 0))                    # lamp box
+    r_arch = R_WHEEL + P.FENDER_GAP
+    sh.cut(arch(P.X_REAR_AXLE, r_arch, R_WHEEL, y_arch, W + 5),
+           arch(P.X_REAR_AXLE, r_arch + s, R_WHEEL, y_arch - s, W + 5))
     body = sh.build()
-    body = body - perforate(y1, 1, P.X_SPLIT + 10, xr0 - 8, P.Z_BOTTOM + 6, P.Z_BEAM - 5)
-    body = body - cyl_y(P.X_REAR_AXLE, R_WHEEL, y1 - 5, y1 + 1, 5.0)              # drive shaft
-    lamps = union([box(ex1 - 2, ex1 + 1, y1 + 4, y1 + 16, ez1 - 15, ez1 - 7),        # headlamp
-                   MC.cylinder((ex1 - 2, y1 + 8, ez0 + 20), (ex1 + 1, y1 + 8, ez0 + 20), 3.0, 20),
-                   MC.cylinder((ex1 - 2, y1 + 19, ez0 + 20), (ex1 + 1, y1 + 19, ez0 + 20), 3.0, 20)])
-    return tm(body - lamps, "side beam"), y1
+    body = body - perforate(W, 1, P.X_SPLIT + 10, P.X_REAR_AXLE - r_arch - 8, P.Z_BOTTOM + 6, P.Z_BEAM - 5)
+    body = body - cyl_y(P.X_REAR_AXLE, R_WHEEL, y_arch - 5, y_arch + 1, 5.0)          # drive shaft
+    lamps = union([box(ex1 - 2, ex1 + 1, y_arch + 4, y_arch + 16, ez1 - 15, ez1 - 7),  # headlamp
+                   MC.cylinder((ex1 - 2, y_arch + 8, ez0 + 20), (ex1 + 1, y_arch + 8, ez0 + 20), 3.0, 20),
+                   MC.cylinder((ex1 - 2, y_arch + 19, ez0 + 20), (ex1 + 1, y_arch + 19, ez0 + 20), 3.0, 20)])
+    return tm(body - lamps, "side beam"), y_arch
 
 
 def cab(s=S):
@@ -403,7 +417,7 @@ def build(c):
     c.hardware("gearmotor", gearmotor(y_wall), name="Worm gearmotor JGY-370, 12 V, 150-160 rpm", colour=col["motor"],
                mirror=True)
     bl, bw, bh, _ = P.BATTERY
-    c.hardware("battery", block((P.X_BOX + 4, -P.HALF_W + 5, 13), (bw, bl, bh)),
+    c.hardware("battery", block((P.X_SPLIT - bl, -P.ARM_HALF_W - 3 - bw, P.Z_FLOOR - S - bh - 0.3), (bl, bw, bh)),
                name="Battery: own Helicox 3S 1500 (size estimated)",
                colour=col["battery"])
     el, ew, eh, _ = P.ESC
@@ -415,7 +429,7 @@ def build(c):
     c.hardware("servo_steer", block((P.X_FRONT_AXLE - 43, -sw / 2, 40), (sl, sw, sh)), name="Steering servo JX PDI-1181MG",
                colour=col["servo"])
     ll, lw, lh, _ = P.SERVO_LIFT
-    c.hardware("servo_lift", block((-195, -lw / 2, 16), (ll, lw, lh)), name="Lift servo Tower Pro MG946R",
+    c.hardware("servo_lift", block((-190, P.ARM_HALF_W + 4, 14), (ll, lh, lw)), name="Lift servo Tower Pro MG946R, on its side",
                colour=col["servo"])
     gl, gw, gh, _ = P.SERVO_GATE
     gate_servo = c.hardware("servo_gate", block((6, P.OPEN_HALF_W - 2 - gw - 1, P.PLATE_Z[1]), (gl, gw, gh)),
@@ -478,7 +492,7 @@ def build(c):
         ("Small printed parts (allowance)", P.SMALL_PRINTED_G, -150.0),
         ("Wheels", 4 * P.WHEEL_G, (P.X_FRONT_AXLE + P.X_REAR_AXLE) / 2),
         ("Gearmotors", 2 * P.GEARMOTOR_G, P.X_REAR_AXLE + 10),
-        ("Battery", P.BATTERY[3], P.X_BOX + 4 + P.BATTERY[1] / 2),
+        ("Battery", P.BATTERY[3], P.X_SPLIT - P.BATTERY[0] / 2),
         ("ESC and receiver", P.ESC[3] + P.RECEIVER[3], -270.0),
         ("Servos", P.SERVO_STEER[3] + P.SERVO_LIFT[3] + P.SERVO_GATE[3], -150.0),
         ("Screws, axles, pushrods, wires", P.SMALL_HW_G, -150.0),

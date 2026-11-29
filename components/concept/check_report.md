@@ -1,6 +1,6 @@
 # Check report: Concept: whole tug
 
-Written by `cad/build.py` on 2026-11-29 22:24. Units are mm and grams.
+Written by `cad/build.py` on 2026-11-29 22:53. Units are mm and grams.
 
 **All 14 checks pass.**
 
@@ -9,28 +9,28 @@ Written by `cad/build.py` on 2026-11-29 22:24. Units are mm and grams.
 | Check | Result |  |
 |---|---|---|
 | Fits the print bed | 261 x 220 x 65 mm; bed 320 x 300 x 320 | PASS |
-| Estimated weight | 102.9 g in ASA; about 1255 baht | info |
+| Estimated weight | 108.9 g in ASA; about 1329 baht | info |
 
 ### Side beam with lamp box (concept)
 
 | Check | Result |  |
 |---|---|---|
 | Fits the print bed | 228 x 60 x 63 mm; bed 320 x 300 x 320 | PASS |
-| Estimated weight | 28.8 g in ASA each; about 352 baht | info |
+| Estimated weight | 35.6 g in ASA each; about 434 baht | info |
 
 ### Cab (concept)
 
 | Check | Result |  |
 |---|---|---|
-| Fits the print bed | 125 x 138 x 91 mm; bed 320 x 300 x 320 | PASS |
-| Estimated weight | 27.6 g in ASA; about 337 baht | info |
+| Fits the print bed | 125 x 206 x 91 mm; bed 320 x 300 x 320 | PASS |
+| Estimated weight | 37.4 g in ASA; about 456 baht | info |
 
 ### Bumper and grille guard (concept)
 
 | Check | Result |  |
 |---|---|---|
 | Fits the print bed | 13 x 220 x 52 mm; bed 320 x 300 x 320 | PASS |
-| Estimated weight | 13.4 g in ASA; about 164 baht | info |
+| Estimated weight | 17.7 g in ASA; about 217 baht | info |
 
 ### Rear mudguard (concept)
 
@@ -75,11 +75,11 @@ Written by `cad/build.py` on 2026-11-29 22:24. Units are mm and grams.
 
 | Check | Result |  |
 |---|---|---|
-| Grip | needs 6.4 N (2 % slope, pulling away at 0.3 m/s2); the driven wheels grip to about 11.0 N | PASS |
+| Grip | needs 6.5 N (2 % slope, pulling away at 0.3 m/s2); the driven wheels grip to about 11.4 N | PASS |
 | Gearmotor torque | about 1.0 kg·cm per wheel to pull away; the motor stalls at 2.2 (keep under half of that) | PASS |
 
 ### Cost
 
 | Check | Result |  |
 |---|---|---|
-| Budget | 8,142 baht: bought 4,400 + printed 3,742 (307 g at 12.2 baht/g); first target 7,000, owner accepted about 7,600 for the tougher 0.8 mm body (29 Nov 2026) | info |
+| Budget | 8,553 baht: bought 4,400 + printed 4,153 (340 g at 12.2 baht/g); first target 7,000, owner: get the geometry right first, a higher print cost is fine (29 Nov 2026) | info |

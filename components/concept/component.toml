@@ -15,7 +15,7 @@ needs_first = [
   "Nose wheel sizes of any other aircraft the tug should take: diameter, and the width across the wheels.",
 ]
 questions = [
-  "Approve the Goldhofer AST-2 look (revision 3)? It is 495 mm long (was 400) and the prints cost more: see the Budget table.",
+  "Approve the Goldhofer AST-2 look (revision 3, with the wider cab and flush sides)? It is 495 mm long (was 400); the prints cost more (see the Budget table), which the owner accepts for the geometry.",
 ]
 decisions = [
   "29 Nov 2026: towbarless, lifting the nose wheels, not gripping them (owner: no risk of scraping the nose gear).",
@@ -27,5 +27,9 @@ decisions = [
   "29 Nov 2026: tarmac and concrete only, no grass (owner).",
   "29 Nov 2026: gearmotors JGY-370 12 V at 150-160 rpm. The faster versions are weaker: the 160 rpm one stalls at about 2.2 kg·cm, and pulling away with a 5 kg aircraft takes about 1.0 kg·cm per wheel (maker listings).",
   "29 Nov 2026: lift on the radio's knob (CH3), gate on its button (CH4), if the button can be set to latch.",
-  "29 Nov 2026: restyled after the Goldhofer AST-2, older generation (owner: the block concept was too simple; the owner's photo shows a Swissport AST-2). Revision 3 takes its proportions from Commons photos (references.md): cab on the right front, bumper with grille guard, step and box, ramps down to perforated beams, rear wheels outside the beams with mudguards and lamp boxes.",
+  "29 Nov 2026: restyled after the Goldhofer AST-2, older generation (owner: the block concept was too simple; the owner's photo shows a Swissport AST-2). Revision 3 takes its proportions from Commons photos (references.md): cab on the right front, bumper with grille guard, step and box, ramps down to perforated beams, rear wheels outside the beams with mudguards and lamp boxes (the last part superseded below).",
+  "29 Nov 2026: cab 1.7 times wider: 166 mm, about three quarters of the width, flush with the right side (owner).",
+  "29 Nov 2026: the side panels run flush the whole length; the rear wheels sit in arches at the back of the sides, under the mudguards, with the lamp boxes behind (owner: the beams stepping in looked wrong).",
+  "29 Nov 2026: geometry first; a higher print cost is fine (owner).",
+  "29 Nov 2026: two ramps, one on each beam, with a lower floor between them, as on the AST-2. The lift servo lies on its side under the floor and the battery sits beside the lift arm (Claude, under the owner's geometry-first decision).",
 ]

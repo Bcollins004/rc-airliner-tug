@@ -60,6 +60,7 @@ X_BOX = -298.0                # box front, 0.155 L; the step plate is ahead of i
 X_RAMP = -197.0               # deck ends and the ramp starts: 0.36 L                [R]
 X_SPLIT = -108.0              # ramp ends, beams and opening start: 0.54 L            [R]
 Z_BEAM = 48.0                 # beams: 0.76 D                                         [R]
+Z_FLOOR = 38.0                # floor between the two ramps, ahead of the opening      [R]
 Z_REAR = 63.5                 # rear section: 1.0 D                                   [R]
 X_RISE = (0.0, 15.0)          # where the beams rise to the rear section: 0.76-0.79 L [R]
 
@@ -70,11 +71,11 @@ X_REAR_AXLE = 41.0            # 0.84 L                                          
 ARCH_R = 44.0                 # front wheel arch, room to steer                       [D]
 FRONT_WELL_INNER_Y = 64.0     # inner face of a front wheel well (clears 30 deg lock) [D]
 STEER_MAX = 30.0              # degrees each way                                      [D]
-REAR_WHEEL_Y0 = 84.0          # rear wheels hang outside the beams, as on the AST-2   [R]
+REAR_WHEEL_Y0 = 84.0          # rear wheel's inner face; it sits in an arch in the side [R]
 
 # cab (right front corner)
 CAB_X = (-365.0, -262.0)      # 0.02-0.23 L (photo to 0.27 L; ends ahead of the arch) [R]
-CAB_Y = (8.0, 106.0)          # about half the width                                  [R]
+CAB_Y = (-58.0, 108.0)        # 166 wide, about three quarters of the width           [owner, 29 Nov 2026]
 CAB_TOP = 121.0               # roof: 1.9 D                                           [R]
 CAB_SCREEN = (62.0, 6.0)      # windscreen starts this high and leans back this far   [R]
 CAB_WINDOW_Z = (66.0, 115.0)  # window band                                           [R]
@@ -140,7 +141,7 @@ ACCEL = 0.3                   # m/s2 when pulling away                          
 LOAD_FACTOR = 0.8             # loaded speed as a share of no-load speed              [P]
 
 BUDGET_THB = 7000             # owner's first target, prints included                 [owner]
-BUDGET_NOTE = "owner accepted about 7,600 for the tougher 0.8 mm body (29 Nov 2026)"
+BUDGET_NOTE = "owner: get the geometry right first, a higher print cost is fine (29 Nov 2026)"
 
 # -------------------------------------------------------------- printing --
 PRINT = dict(

@@ -6,7 +6,8 @@ The tug in the owner's photo (29 Nov 2026) is a **Goldhofer AST-2, older generat
 - A tall, narrow cab on the front corner (on the right on Swissport's tugs), ahead of the front wheels, behind a bumper with a mesh grille guard and chevron stripes; mirrors on long arms, a roof skylight, a light bar and beacons.
 - A step plate at the other front corner, with the equipment box behind it.
 - The front wheels under arches; behind them the deck ramps down to two long, low side beams with perforated panels.
-- The beams rise again at the rear. The rear wheels hang outside the beams under black mudguards, with lamp boxes (head lamp, two round lamps, chevron strip on top) right behind them.
+- The side panels run flush from the front wheel to the rear wheel. The beams rise again at the rear; the rear wheels sit at the back of the sides, about flush with the panels, under black mudguards, with lamp boxes (head lamp, two round lamps, chevron strip on top) right behind them.
+- The two ramps are on the beams, with a lower floor between them: in plan the tug forks behind the cab.
 - The aircraft's nose wheels sit between the beams, ahead of the rear wheels.
 
 ## Proportions (measured off photo 1, a near-pure side view)
@@ -19,7 +20,7 @@ L is the overall length, D the front wheel's diameter.
 | Front axle | 0.31 L | 0.32 L (moved back so the cab ends ahead of the arch) |
 | Aircraft's nose wheel | 0.74 L | 0.76 L (keeps the cab clear of the 757's nose) |
 | Rear axle | 0.84 L | 0.84 L |
-| Cab | 0.02-0.27 L, roof 1.9 D | 0.02-0.23 L, roof 1.9 D |
+| Cab | 0.02-0.27 L, roof 1.9 D | 0.02-0.23 L, roof 1.9 D, about three quarters of the width (owner, from photo 2) |
 | Box front | 0.155 L | 0.155 L |
 | Box and deck | 1.2 D | 1.2 D |
 | Ramps | 0.36-0.54 L | 0.36-0.54 L |
