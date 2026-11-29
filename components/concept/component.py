@@ -18,7 +18,9 @@ import params as P
 from kit import materials as M
 from kit import meshcad as MC
 from kit.checks import INFO
-from kit.component import ROOT, hinge
+from kit import checks as C
+from kit import export as X
+from kit.component import PALETTE, ROOT, hinge
 
 S = P.SKIN
 R_WHEEL = P.WHEEL_D / 2
@@ -226,20 +228,32 @@ def build(c):
     c.notes_title = "How it works"
     col = P.COLOURS
 
-    # ---- printed pieces (hollow shells; their weights and costs are the estimate)
-    front = front_section()
-    c.part("front_section", front, name="Front section (concept)", pose=UPSIDE_DOWN,
-           orient="deck on the bed, open bottom up", explode=(-40, 0, 0))
+    # ---- printed pieces: hollow shells at their printed wall thickness, shown with their estimated
+    # weight and cost but not exported (each piece gets its own component with print files)
+    masses = {}
+
+    def show(key, mesh, name, mirror=False, pose=None, spec=None, explode=(0, 0, 0), hinge=None):
+        sp = dict(c.spec, **(spec or {}))
+        g1 = M.part_mass(mesh, sp)
+        masses[key] = g1 * (2 if mirror else 1)
+        posed = X.to_print_pose(mesh, pose)
+        c.check(C.fits_bed(posed, sp["bed"]), name)
+        c.check(("Estimated weight", f"{g1:.1f} g in {sp['material']}" + (" each" if mirror else "")
+                 + f"; about {M.cost_baht(g1):.0f} baht", INFO), name)
+        info = {"qty": 2 if mirror else 1, "size": " × ".join(f"{v:.0f}" for v in posed.extents) + " mm",
+                "mass": round(g1, 1), "cost": round(M.cost_baht(g1)), "material": sp["material"], "files": []}
+        return c._viewer_obj(key, mesh, name, "print", PALETTE[len(masses) % len(PALETTE)], 1.0, mirror, None,
+                             explode, 120000, info, sag=0.02, hinge=hinge)
+
+    show("front_section", front_section(), "Front section (concept)", pose=UPSIDE_DOWN, explode=(-40, 0, 0))
     beam, y_well = side_beam()
-    c.part("side_beam", beam, name="Side beam (concept)", mirror=True, pose=UPSIDE_DOWN,
-           orient="deck on the bed, open bottom up", explode=(30, 25, 0))
-    c.part("cab", cab(), name="Cab (concept)", pose=UPSIDE_DOWN, orient="roof on the bed", explode=(0, 0, 60))
+    show("side_beam", beam, "Side beam (concept)", mirror=True, pose=UPSIDE_DOWN, explode=(30, 25, 0))
+    show("cab", cab(), "Cab (concept)", pose=UPSIDE_DOWN, explode=(0, 0, 60))
     lift_deg = math.degrees(math.asin(P.LIFT / (0 - P.PIVOT_X)))
     lift = hinge("Lift", (P.PIVOT_X, 0, P.PIVOT_Z), (0, -1, 0), 0.0, lift_deg)
-    cradle_mesh = c.part("cradle", cradle(), name="Lift arm and wheel cup (concept)", spec=P.CRADLE_SPEC,
-                         orient="floor on the bed", hinge=lift)
-    c.part("gate", gate(), name="Gate (concept)", spec=P.CRADLE_SPEC, orient="flat",
-           hinge=hinge("Gate", (P.GATE_X, P.GATE_PIN_Y, sum(P.GATE_Z) / 2), (-1, 0, 0), 0.0, 90.0))
+    cradle_mesh = show("cradle", cradle(), "Lift arm and wheel cup (concept)", spec=P.CRADLE_SPEC, hinge=lift)
+    show("gate", gate(), "Gate (concept)", spec=P.CRADLE_SPEC,
+         hinge=hinge("Gate", (P.GATE_X, P.GATE_PIN_Y, sum(P.GATE_Z) / 2), (-1, 0, 0), 0.0, 90.0))
 
     # ---- bought parts
     steer = hinge("Steering", (P.X_FRONT_AXLE, WHEEL_Y, R_WHEEL), (0, 0, 1), -P.STEER_MAX, P.STEER_MAX, pair="opposite")
@@ -247,13 +261,13 @@ def build(c):
                colour=col["tyre"], mirror=True, hinge=steer)
     c.hardware("rear_wheel", wheel(P.X_REAR_AXLE), name='Rear wheel, driven: PU 2.5" (Mini RC)',
                colour=col["tyre"], mirror=True)
-    c.hardware("gearmotor", gearmotor(y_well), name="Worm gearmotor, 12 V (size estimated)", colour=col["motor"],
+    c.hardware("gearmotor", gearmotor(y_well), name="Worm gearmotor JGY-370, 12 V, 150-160 rpm", colour=col["motor"],
                mirror=True)
     bl, bw, bh, _ = P.BATTERY
     c.hardware("battery", block((-205, -62, 13), (bl, bw, bh)), name="Battery: own Helicox 3S 1500 (size estimated)",
                colour=col["battery"])
     el, ew, eh, _ = P.ESC
-    c.hardware("esc", block((-200, 28, 13), (el, ew, eh)), name="ESC QuicRun WP 1060 (size estimated)", colour=col["esc"])
+    c.hardware("esc", block((-200, 28, 13), (el, ew, eh)), name="ESC QuicRun WP 1060", colour=col["esc"])
     rl, rw, rh, _ = P.RECEIVER
     c.hardware("receiver", block((-140, 28, 13), (rl, rw, rh)), name="Receiver RadioLink R6FG (size estimated)",
                colour=col["esc"])
@@ -309,8 +323,7 @@ def build(c):
 
     # ---- weight, traction, speed
     g = 9.81
-    printed = {o["key"]: o for o in c.printed}
-    pm = lambda k: c.mass(k) * printed[k]["sides"]           # noqa: E731
+    pm = masses.get
     items = [  # (name, grams, x)
         ("Front section", pm("front_section"), (P.X_FRONT + P.X_SPLIT) / 2),
         ("Side beams", pm("side_beam"), (P.X_SPLIT + P.X_REAR) / 2),
@@ -339,14 +352,13 @@ def build(c):
         return (P.AIRCRAFT_KG * (1 - P.NOSE_LOAD_SHARE) * g * roll + P.AIRCRAFT_KG * g * P.SLOPE
                 + (m_tug + nose_kg) * g * (roll + P.SLOPE) + (P.AIRCRAFT_KG + m_tug) * P.ACCEL)
 
-    f_tar, f_grass = need(P.ROLL_TARMAC), need(P.ROLL_GRASS)
-    sec = f"Towing a {P.AIRCRAFT_KG:g} kg aircraft"
-    c.check(("Grip on tarmac or concrete", f"needs {f_tar:.1f} N (2 % slope, pulling away at {P.ACCEL} m/s2); "
+    f_tar = need(P.ROLL_TARMAC)
+    sec = f"Towing a {P.AIRCRAFT_KG:g} kg aircraft (tarmac and concrete only)"
+    c.check(("Grip", f"needs {f_tar:.1f} N (2 % slope, pulling away at {P.ACCEL} m/s2); "
              f"the driven wheels grip to about {f_grip:.1f} N", f_grip >= 1.3 * f_tar), sec)
-    c.check(("Grip on short grass", f"needs {f_grass:.1f} N against {f_grip:.1f} N: marginal; slow and steady",
-             INFO), sec)
-    torque = f_grip / 2 * R_WHEEL / 1000 / g * 100
-    c.check(("Gearmotor torque to use all the grip", f"about {torque:.1f} kg·cm per wheel", INFO), sec)
+    t_need = f_tar / 2 * R_WHEEL / 1000 / g * 100
+    c.check(("Gearmotor torque", f"about {t_need:.1f} kg·cm per wheel to pull away; the motor stalls at "
+             f"{P.GEARMOTOR_STALL} (keep under half of that)", t_need <= 0.5 * P.GEARMOTOR_STALL), sec)
     v = P.GEARMOTOR_RPM * P.BATTERY_V / 12 * P.LOAD_FACTOR * math.pi * P.WHEEL_D / 1000 / 60
     c.check(("Speed", f"about {v:.2f} m/s ({v * 3.6:.1f} km/h) with {P.GEARMOTOR_RPM:.0f} rpm gearmotors on 3S",
              INFO), "Driving")
@@ -355,18 +367,11 @@ def build(c):
     rows = buy_lists()
     bought = sum(q * (p or 0) for _, _, q, shop, p, st in rows if shop != "own" and st != "have")
     unpriced = [part for _, part, _, shop, p, st in rows if p is None and shop != "own" and st != "have"]
-    printed_g = sum(pm(k) for k in printed) + P.SMALL_PRINTED_G
+    printed_g = sum(masses.values()) + P.SMALL_PRINTED_G
     printed_thb = M.cost_baht(printed_g)
     total = bought + printed_thb
     c.check(("Budget", f"{total:,.0f} baht: bought {bought:,.0f} + printed {printed_thb:,.0f} "
-             f"({printed_g:.0f} g at {M.BAHT_PER_G} baht/g); target {P.BUDGET_THB:,}", total <= P.BUDGET_THB), "Cost")
-    # the same body with single-wall skins (printed-construction rule 2), for comparison
-    t1 = P.SKIN_SINGLE
-    single_g = (front_section(t1).volume + 2 * side_beam(t1)[0].volume + cab(t1).volume) / 1000 * M.density("ASA")
-    alt_g = printed_g - (pm("front_section") + pm("side_beam") + pm("cab")) + single_g
-    alt_total = bought + M.cost_baht(alt_g)
-    c.check(("Budget with single-wall body skins", f"{alt_total:,.0f} baht: front section, beams and cab with "
-             f"{t1} mm skins, printed {alt_g:.0f} g in all; cheaper, but dents more easily", alt_total <= P.BUDGET_THB),
+             f"({printed_g:.0f} g at {M.BAHT_PER_G} baht/g); first target {P.BUDGET_THB:,}, {P.BUDGET_NOTE}", INFO),
             "Cost")
     if unpriced:
         c.check(("Parts without a price", "; ".join(unpriced), INFO), "Cost")
@@ -396,27 +401,26 @@ def build(c):
         by_where[where] = by_where.get(where, 0) + q * (p or 0)
     c.table("Budget (baht)", [(w, f"{v:,.0f}") for w, v in by_where.items()]
             + [("Printed parts", f"{printed_thb:,.0f}", f"{printed_g:.0f} g × {M.BAHT_PER_G} (one Chalawan price so far)"),
-               ("Total", f"{total:,.0f}", f"target {P.BUDGET_THB:,}"),
-               (f"Total with {P.SKIN_SINGLE} mm body skins", f"{alt_total:,.0f}", f"printed {alt_g:.0f} g")])
+               ("Total", f"{total:,.0f}", P.BUDGET_NOTE)])
     c.table("Radio channels (RadioLink RC4GS V3)", [
         ("CH1, wheel", "steering"), ("CH2, trigger", "drive: forward, brake, reverse"),
-        ("CH3", "gate: open / closed"), ("CH4", "lift: down / up"),
+        ("CH3, knob", "lift: down to up"),
+        ("CH4, button", "gate: open / closed, if the button can be set to latch (check the manual)"),
     ])
 
     for k, val, src in (
         ("Belly height beside the nose gear (757)", f"{P.BELLY_Z:.0f} mm", "estimate: measure on the 787 and the 757"),
         ("Nose tip height (757)", f"{P.NOSE_TIP_Z:.0f} mm", "estimate"),
         ("Nose gear's share of the aircraft weight", f"{P.NOSE_LOAD_SHARE:.0%}", "estimate: weigh on two scales"),
-        ("Worm gearmotor size and weight", f"{P.GEARBOX[0]:.0f} × {P.GEARBOX[1]:.0f} × {P.GEARBOX[2]:.0f} gearbox, "
-                                           f"{P.GEARMOTOR_G:.0f} g", "typical JGY-370; measure the ones bought"),
+        ("Gearmotor shaft position on the gearbox", "centred, as drawn", "JGY-370: measure the ones bought"),
         ("Battery size", " × ".join(f"{v:.0f}" for v in P.BATTERY[:3]) + " mm", "owner's Helicox 3S 1500: measure"),
         ("PU tyre grip on tarmac", f"{P.GRIP}", "estimate"),
     ):
         c.estimate(k, val, src)
 
     for n in (
-        "Concept only. The shapes show size, look and weight; the print files it writes are for the weight and cost "
-        "estimate. Don't order them.",
+        "Concept only, approved 29 Nov 2026. The shapes show size, look and weight; each piece is designed and "
+        "printed as its own component.",
         "Layout of a towbarless tug: a full-width front section with the cab on its front corner, and two side beams "
         "either side of an open end. The aircraft's nose wheels go into the opening.",
         "Driving: the two rear wheels each have a 12 V worm gearmotor, wired in parallel to one brushed ESC, so they "

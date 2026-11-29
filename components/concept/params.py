@@ -41,8 +41,7 @@ OPEN_HALF_W = 50.0            # half the opening between the beams              
 Z_BOTTOM = 12.0               # ground clearance under the body                       [D]
 Z_DECK = 70.0                 # deck top                                              [D]
 CORNER_R = 14.0               # plan-view corner radius                               [D]
-SKIN = 0.8                    # body walls and deck: two lines, for knocks            [D]
-SKIN_SINGLE = 0.45            # the printed-construction rule's single wall, compared [D]
+SKIN = 0.8                    # body walls and deck: two lines, tougher               [owner, 29 Nov 2026]
 
 # ---------------------------------------------------------------- wheels --
 WHEEL_D = 63.5                # Mini RC rubber PU wheel 2.5" (plastic hub, 4 mm hole) [S]
@@ -53,7 +52,7 @@ X_REAR_AXLE = 20.0            # driven: beside the cup, where the nose load sits
 STEER_MAX = 30.0              # degrees each way                                      [D]
 WELL_CLEAR = 4.0              # around a rear wheel in its well                       [D]
 FRONT_WELL_HALF_L = 44.0      # front wells are longer: the wheels steer              [D]
-FRONT_WELL_INNER_Y = 70.0     # inner face of a front wheel well                      [D]
+FRONT_WELL_INNER_Y = 64.0     # inner face of a front wheel well (clears 30 deg lock) [D]
 
 # ------------------------------------------------------------------ cab --
 CAB_X = (-323.0, -247.0)      # front corner, beyond the 757's nose tip               [D]
@@ -83,13 +82,14 @@ GATE_T = 6.0                  # bar thickness fore and aft                      
 
 # ------------------------------------------------- bought parts, as placed --
 # Envelopes only: sizes marked [P] are to be measured when the parts are in hand.
-GEARBOX = (46.0, 24.0, 32.0)  # worm gearbox (JGY-370 type): along X, Y, Z             [P]
-MOTOR_D, MOTOR_L = 24.4, 33.0 # its 370-size motor                                    [P]
-GEARMOTOR_RPM = 200.0         # output speed at 12 V, no load                         [D] to choose
-GEARMOTOR_G = 120.0           # each                                                  [P]
+GEARBOX = (46.0, 25.0, 32.0)  # JGY-370 gearbox: along X, along the shaft (Y), Z       [maker listing]
+MOTOR_D, MOTOR_L = 24.4, 30.8 # its 370-size motor                                    [maker listing]
+GEARMOTOR_RPM = 155.0         # output speed at 12 V, no load (150-160 rpm version)   [D]
+GEARMOTOR_STALL = 2.2         # kg·cm at 12 V, the 160 rpm version                    [maker listing]
+GEARMOTOR_G = 162.0           # each                                                  [maker listing]
 BATTERY = (105.0, 34.0, 26.0, 125.0)  # owner's Helicox 3S 1500 mAh: L, W, H, g       [P] to measure
 BATTERY_V = 11.1              # 3S                                                    [D]
-ESC = (47.0, 34.0, 29.0, 60.0)        # QuicRun WP 1060: L, W, H, g                   [P]
+ESC = (35.5, 32.2, 18.0, 39.0)        # QuicRun WP 1060: L, W, H, g                   [retailer]
 RECEIVER = (36.0, 22.0, 13.0, 10.0)   # RadioLink R6FG: L, W, H, g                    [P]
 SERVO_STEER = (28.0, 13.0, 29.7, 17.5)  # JX PDI-1181MG: L, W, H, g                   [S]
 SERVO_LIFT = (40.7, 19.7, 42.9, 55.0)   # Tower Pro MG946R                            [S]
@@ -105,12 +105,12 @@ SMALL_PRINTED_G = 60.0        # allowance                                       
 # ------------------------------------------------------- traction and speed --
 GRIP = 0.6                    # PU tyre on dry tarmac or concrete                     [P]
 ROLL_TARMAC = 0.04            # rolling resistance, small RC wheels on tarmac         [P]
-ROLL_GRASS = 0.15             # the same on short grass                               [P]
 SLOPE = 0.02                  # 2 % slope                                             [D]
 ACCEL = 0.3                   # m/s2 when pulling away                                [D]
 LOAD_FACTOR = 0.8             # loaded speed as a share of no-load speed              [P]
 
-BUDGET_THB = 7000             # owner's target for everything, prints included        [owner]
+BUDGET_THB = 7000             # owner's first target, prints included                 [owner]
+BUDGET_NOTE = "owner accepted about 7,600 for the tougher 0.8 mm body (29 Nov 2026)"
 
 # -------------------------------------------------------------- printing --
 PRINT = dict(

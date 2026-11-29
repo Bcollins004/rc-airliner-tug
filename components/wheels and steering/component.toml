@@ -10,7 +10,6 @@ material = "ASA"
 summary = "Steering knuckles and links for the front wheels, hubs that fit the rear wheels to the gearmotor shafts, and printed hub caps for the look. Small solid parts."
 
 needs_first = [
-  "The concept approved.",
   "The wheels in hand: measure the hub (bore, hub width, web or spoke pattern) so the drive hubs fit them.",
 ]
 questions = []
@@ -22,7 +21,7 @@ qty = 4
 shop = "minirc"
 ref = "Hardware-Linkages-Landing-Gear.md: Rubber PU wheel (plastic hub) 2.5\", 2.4 cm wide, 4 mm hole"
 price_thb = 70
-status = "choose"
+status = "to buy"
 
 [[buy]]
 part = "Steering servo JX PDI-1181MG, metal gears, 3.5 kg·cm at 6 V"
@@ -30,7 +29,7 @@ qty = 1
 shop = "minirc"
 ref = "Servos.md: JX PDI-1181MG digital"
 price_thb = 280
-status = "choose"
+status = "to buy"
 
 [[buy]]
 part = "Pushrod wire 2.0 mm, threaded both ends, with clevis, 1 m (steering links)"
@@ -38,4 +37,4 @@ qty = 2
 shop = "minirc"
 ref = "Hardware-Linkages-Landing-Gear.md: Pushrod wire 2.0 mm, threaded both ends, with clevis (as in red frame)"
 price_thb = 35
-status = "choose"
+status = "to buy"

@@ -10,24 +10,23 @@ material = "ASA"
 summary = "Two beams, one each side of the open end. Each holds a worm gearmotor that drives its rear wheel, and steel ballast over the rear axle. They bolt to the front section's rear face. About 130 × 60 × 58 mm each, a mirrored pair."
 
 needs_first = [
-  "The concept approved.",
   "The gearmotors in hand: measure the gearbox, motor, shaft and mounting holes.",
 ]
 questions = []
 decisions = []
 
 [[buy]]
-part = "Worm gearmotor 12 V, about 200 rpm, 6 mm D shaft (JGY-370 type)"
+part = "Worm gearmotor JGY-370, 12 V, 150-160 rpm (not faster: the faster ones are too weak), 6 mm D shaft"
 qty = 2
 shop = "elsewhere"
 price_thb = 300
-status = "choose"
-note = "Neither shop has geared motors: an electronics or robot shop, Lazada or Shopee. The price is an estimate."
+status = "to buy"
+note = "Neither shop has geared motors: an electronics or robot shop, Lazada or Shopee. Gearbox 46 × 32 × 25 mm, about 160 g. The price is an estimate."
 
 [[buy]]
 part = "Steel ballast, about 1 kg: stick-on wheel balance weights from a tyre shop, or cut steel bar"
 qty = 1
 shop = "elsewhere"
 price_thb = 100
-status = "choose"
+status = "to buy"
 note = "Weight on the driven wheels is what lets the tug pull; the price is an estimate."

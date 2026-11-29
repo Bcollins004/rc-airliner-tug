@@ -4,8 +4,8 @@
 name = "Concept: whole tug"
 category = "Reference"
 order = 10
-status = "review"
-revision = 1
+status = "approved"
+revision = 2
 material = "ASA"
 summary = "The whole towbarless tug at its proposed size (400 × 220 mm, about 1:18), with the RC 757's nose at 1:25 to check clearances. It shows the layout, the lift and the gate, and works out the weight, the grip and the budget. Reference only: nothing here gets ordered."
 
@@ -14,15 +14,15 @@ needs_first = [
   "On the 787 (and the 757 once built): the belly's height beside the nose gear, the nose tip's height, and the distance from the nose tip to the nose axle.",
   "Nose wheel sizes of any other aircraft the tug should take: diameter, and the width across the wheels.",
 ]
-questions = [
-  "Approve the layout? A full-width front section with the cab on its front-left corner and two side beams beside the open end; rear-wheel drive, front-wheel steering; 400 × 220 mm, 130 mm to the cab roof.",
-  "Approve the catch? A round cup that lifts the nose wheels 15 mm, and a gate that swings down behind them. There's no clamp, so the aircraft's nose steering servo is never forced round.",
-  "Is about 1:18 right for the look? It's larger than the airliners (1:25 and 1:36) because the cab has to stay clear of the 757's nose, which is 236 mm ahead of its nose wheels, and the drive has to fit beside the opening.",
-  "Mostly tarmac or concrete, or grass too? On grass the tug needs more ballast or a gentler start.",
-]
+questions = []
 decisions = [
   "29 Nov 2026: towbarless, lifting the nose wheels, not gripping them (owner: no risk of scraping the nose gear).",
   "29 Nov 2026: semi-scale airport tug: the general shape, functional, easy to build; under 7,000 baht including the prints (owner).",
   "29 Nov 2026: a car-style radio of its own, so the X20RS stays with the aircraft while towing (owner).",
   "29 Nov 2026: bought PU wheels, not printed tyres (owner left it open). Four cost 280 baht at Mini RC and grip better; four printed TPU tyres would be about 100 g, over 1,000 baht at the shop's rate.",
+  "29 Nov 2026: concept approved (owner): the layout (front section with the cab on its front-left corner, two side beams, rear-wheel drive, front steering), 400 × 220 mm at about 1:18, and the catch (round cup lifting 15 mm, gate behind the wheels).",
+  "29 Nov 2026: body walls 0.8 mm (two lines), the tougher option, accepting about 7,600 baht against the first 7,000 target (owner).",
+  "29 Nov 2026: tarmac and concrete only, no grass (owner).",
+  "29 Nov 2026: gearmotors JGY-370 12 V at 150-160 rpm. The faster versions are weaker: the 160 rpm one stalls at about 2.2 kg·cm, and pulling away with a 5 kg aircraft takes about 1.0 kg·cm per wheel (maker listings).",
+  "29 Nov 2026: lift on the radio's knob (CH3), gate on its button (CH4), if the button can be set to latch.",
 ]

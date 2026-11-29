@@ -10,7 +10,6 @@ material = "ASA"
 summary = "The full-width front of the tug: the electronics bay (battery, ESC, receiver), the steering servo and front axle, the lift arm's pivot and the lift servo. The cab screws onto its front-left corner and the side beams bolt to its rear face. About 270 × 220 × 58 mm, printed deck down as a hollow 0.8 mm shell with ribs."
 
 needs_first = [
-  "The concept approved.",
   "Your Helicox 3S 1500 measured (length, width, height, where the leads come out).",
   "The ESC and servos in hand, or their makers' drawings.",
 ]
@@ -18,10 +17,10 @@ questions = []
 decisions = []
 
 [[buy]]
-part = "ESC HobbyWing QuicRun WP 1060, brushed, 2-3S, forward/brake/reverse, 6 V 2 A BEC (drives both gearmotors)"
+part = "ESC HobbyWing QuicRun WP 1060, brushed, 2-3S, forward/brake/reverse, 2 A BEC (drives both gearmotors)"
 qty = 1
 shop = "abc"
 ref = "#9804"
 price_thb = 480
-status = "choose"
+status = "to buy"
 note = "Mini RC has no 1060; its QuicRun WP 1625 (650) has a 1 A BEC, too weak for three servos on 3S, so it also needs a HobbyWing UBEC 3A (350). Confirm ABC's is genuine."
