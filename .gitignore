@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Scratch work and temporary files
+scratch/
+*.tmp
+*.log
+
+# One-file copy of the viewer, for sending (make it with: cad\build.py --bundle)
+docs/viewer_single_file.html
+
+# ---------------------------------------------------------------------------------------------
+# X-Plane 12 ASK 21 (Laminar Research): MEASURING REFERENCE ONLY. Never commit its files or
+# anything cut out of its meshes. Only our own derived dimension tables (reference/*.md, *.csv,
+# summary.json) and our own rebuilt CAD go in the repository. Extracted geometry and check
+# pictures (which show the X-Plane mesh) live in these folders:
+xplane_extract/
+reference/_local/
+**/_xplane/
+# X-Plane formats and mesh dumps, wherever they turn up
+*.obj
+*.acf
+*.dds
+*.afl
+*.ply
+*.npy
+*.npz
+*.pkl
+*.brep
+# ---------------------------------------------------------------------------------------------
+
+# Adobe After Effects projects (photo annotations) and their auto-saves
+*.aep
+Adobe After Effects Auto-Save/
+
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store

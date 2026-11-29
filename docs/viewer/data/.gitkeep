@@ -1,0 +1,3 @@
+Keeps docs/viewer/data/ in git before any part is built. Without this folder, Print Centre
+guesses the XRP nacelles' layout for a project that has docs/viewer.html (print-centre
+crates/pc-core/src/settings.rs, guess()). cad/kit/viewer.py prune_data() leaves dot-files alone.

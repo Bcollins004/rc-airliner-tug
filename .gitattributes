@@ -1,0 +1,5 @@
+# Print files stay exactly as the build wrote them (no line-ending changes)
+*.step -text
+*.stl binary
+*.png binary
+*.jpg binary

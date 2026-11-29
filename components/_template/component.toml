@@ -1,0 +1,21 @@
+# One entry in the viewer's component list. Edit freely, then refresh the list with:
+#   & "$env:LOCALAPPDATA\windrider-venv\Scripts\python.exe" cad\build.py --viewer
+# status is one of: not-started, measuring, design, review, test-print, approved, fitted
+
+name = "Component name"
+category = "Structure"      # Reference, Fuselage, Wings, Tail, Engines, Flight controls, Landing gear, Structure, Electronics, Test prints
+order = 50                  # position within its category
+status = "not-started"
+revision = 0
+material = "ASA"
+summary = "One or two sentences: what it is and what it does."
+
+needs_first = [
+  "Each measurement or photo needed before design can start.",
+]
+questions = [
+  "Each open question for the owner.",
+]
+decisions = [
+  "Each decision already made, with its source.",
+]
