@@ -7,7 +7,7 @@ order = 10
 status = "not-started"
 revision = 0
 material = "ASA"
-summary = "The semi-scale cab on the front-left corner, with open windows. It screws to the deck and lifts off. About 76 × 58 × 60 mm, a hollow 0.8 mm shell printed roof down."
+summary = "The semi-scale cab on the right front corner, as on Swissport's AST-2s: big windows, a roof skylight, a light bar, two beacons and mirrors on arms (the arms may be steel wire). It screws to the cab platform and lifts off. About 103 × 98 × 83 mm, a hollow 0.8 mm shell printed roof down."
 
 needs_first = [
 ]

@@ -39,3 +39,6 @@ Adobe After Effects Auto-Save/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Reference photos of other people (CC BY-SA, credited in components/concept/references.md): kept on this laptop, not published
+components/*/references/goldhofer/

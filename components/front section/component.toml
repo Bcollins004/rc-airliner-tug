@@ -7,7 +7,7 @@ order = 10
 status = "not-started"
 revision = 0
 material = "ASA"
-summary = "The full-width front of the tug: the electronics bay (battery, ESC, receiver), the steering servo and front axle, the lift arm's pivot and the lift servo. The cab screws onto its front-left corner and the side beams bolt to its rear face. About 270 × 220 × 58 mm, printed deck down as a hollow 0.8 mm shell with ribs."
+summary = "The full-width front, styled after the Goldhofer AST-2: the cab platform (right), the step plate and equipment box (left), the deck over the front wheel arches and the ramp down to the beams. Inside: the battery, ESC, receiver, steering servo, the lift arm's pivot and the lift servo. The bumper with its mesh grille guard is a separate print. About 261 × 220 × 65 mm, printed deck down as a hollow 0.8 mm shell with ribs."
 
 needs_first = [
   "Your Helicox 3S 1500 measured (length, width, height, where the leads come out).",

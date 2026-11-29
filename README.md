@@ -1,18 +1,18 @@
 # RC Airliner Tug
 
-A semi-scale RC **towbarless aircraft tug**, like the ones at international airports, that tows the RC airliners (2-5 kg: the Windrider 787, the RC 757) by lifting their nose wheels. It has its own car-style radio, so the aircraft's X20RS stays with the aircraft while towing. Printed in ASA by Chalawan 3D (Bangkok); target under 7,000 baht, prints included.
+A semi-scale RC **towbarless aircraft tug**, styled after the Goldhofer AST-2, that tows the RC airliners (2-5 kg: the Windrider 787, the RC 757) by lifting their nose wheels. It has its own car-style radio, so the aircraft's X20RS stays with the aircraft while towing. Printed in ASA by Chalawan 3D (Bangkok); target under 7,000 baht, prints included.
 
-**Status (29 Nov 2026):** concept built and waiting for the owner's review: layout, size, the nose wheel cup and gate, and the budget. Open it in Print Centre (or `docs/viewer.html`) under **Concept: whole tug**.
+**Status (29 Nov 2026):** concept revision 3, restyled after the **Goldhofer AST-2** (older generation), is waiting for the owner's review. The mechanics, the layout's working parts and the parts to buy are as approved. Open it in Print Centre (or `docs/viewer.html`) under **Concept: whole tug**; the references are in `components/concept/references.md`.
 
 ## The concept in brief
 
-- **Layout:** a full-width front section with the cab on its front-left corner, and two side beams either side of an open end. 400 × 220 mm, deck 70 mm, cab roof 130 mm: about 1:18. The cab stays clear of the 757's nose, which reaches 236 mm ahead of its nose wheels.
-- **Drive:** a 12 V worm gearmotor in each beam drives a rear wheel. Both run off one brushed ESC (QuicRun WP 1060), which lets them share the load like a differential. Worm gears don't run back, so the tug holds still on a slope.
+- **Look:** the Goldhofer AST-2 that Swissport runs at Zurich, from the owner's photo and Commons photos. A tall cab on the right front corner behind a bumper with a mesh grille guard; a step plate and the equipment box on the left; the front wheels under arches; a deck that ramps down to two low, perforated beams; the rear wheels outside the beams under mudguards, with lamp boxes behind them. 495 × 220 mm, cab roof 121 mm: about 1:17, with the AST-2's proportions.
+- **Drive:** a 12 V worm gearmotor (JGY-370, 150-160 rpm) in each beam drives a rear wheel. Both run off one brushed ESC (QuicRun WP 1060), which lets them share the load like a differential. Worm gears don't run back, so the tug holds still on a slope.
 - **Steering:** the front wheels, from one servo. Mini RC 2.5" PU wheels all round.
 - **Catching the aircraft:** reverse onto the nose wheels until they sit in a round cup, close a gate behind them, then lift the cup 15 mm. The cup lets the wheels turn freely, so the aircraft's nose steering servo is never forced round.
-- **Radio:** RadioLink RC4GS V3 (Mini RC). CH1 steering, CH2 drive, CH3 gate, CH4 lift.
-- **Weight and grip:** about 1.95 kg with 1 kg of steel ballast. On tarmac it pulls a 5 kg aircraft with about twice the grip it needs; short grass is marginal.
-- **Budget:** about 7,600 baht with 0.8 mm body skins, or about 6,700 baht with 0.45 mm single-wall skins. The printed share assumes 12.2 baht/g, the only Chalawan price so far.
+- **Radio:** RadioLink RC4GS V3 (Mini RC). CH1 steering, CH2 drive, CH3 knob: lift, CH4 button: gate.
+- **Weight and grip:** about 2 kg with 1 kg of steel ballast in the beams. On tarmac and concrete it pulls a 5 kg aircraft with about 1.7 times the grip it needs.
+- **Budget:** about 8,100 baht with 0.8 mm body walls (the approved block concept was about 7,660; the owner accepted about 7,600 for the tougher walls). The printed share assumes 12.2 baht/g, the only Chalawan price so far.
 
 ## Where things are
 

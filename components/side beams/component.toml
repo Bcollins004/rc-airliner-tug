@@ -7,7 +7,7 @@ order = 20
 status = "not-started"
 revision = 0
 material = "ASA"
-summary = "Two beams, one each side of the open end. Each holds a worm gearmotor that drives its rear wheel, and steel ballast over the rear axle. They bolt to the front section's rear face. About 130 × 60 × 58 mm each, a mirrored pair."
+summary = "Two low beams either side of the opening, with perforated side panels, rising at the rear over the drive. Each holds a worm gearmotor driving a rear wheel that hangs outside the beam, steel ballast, and a lamp box behind the wheel; a black mudguard (separate print) covers the wheel. They bolt to the front section's rear face. About 228 × 60 × 63 mm each, a mirrored pair."
 
 needs_first = [
   "The gearmotors in hand: measure the gearbox, motor, shaft and mounting holes.",
