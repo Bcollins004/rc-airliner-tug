@@ -4,22 +4,52 @@
 # the app collects them, so don't repeat them under waiting.
 
 name = "RC Airliner Tug"
-phase = "Setting up"
-status = "Linked to Print Centre on 29 Nov 2026 (CAD kit and viewer copied from the ASK 21). No parts yet."
-next = "Owner describes the project; then list its printed parts (components/) and the parts to buy."
-waiting = [
-  "The project description: what the tug should do, for which aircraft, and anything already decided.",
-]
+phase = "Concept for review"
+status = "Concept built: towbarless tug, 400 × 220 mm, rear-wheel drive, nose wheel cup that lifts 15 mm."
+next = "Owner reviews the concept (layout, size, catch, budget); then design the front section and side beams."
+waiting = []
 
-# Parts the whole project needs (battery, receiver, harness). Parts for one component go in its
-# component.toml. Check the inventory first, then Mini RC, then ABC Flying (top-level CLAUDE.md).
+# Parts the whole project needs. Parts for one component are in its component.toml.
+# Inventory first, then Mini RC, then ABC Flying (top-level CLAUDE.md).
 # shop: minirc, abc, elsewhere or own. status: choose, to buy, ordered, have.
-#
-# [[buy]]
-# part = "Battery 3S 1500 mAh, XT60"
-# qty = 1
-# shop = "minirc"
-# ref = "Batteries.md: <line text up to the first —>"
-# price_thb = 450
-# status = "choose"
-# note = "One line"
+
+[[buy]]
+part = "Radio RadioLink RC4GS V3: 5-channel car-style transmitter with an R6FG 6-channel receiver"
+qty = 1
+shop = "minirc"
+ref = "Radios-Receivers.md: RadioLink RC4GS V3"
+price_thb = 1690
+status = "choose"
+note = "The tug's own radio, so the X20RS stays with the aircraft. CH1 steering, CH2 drive, CH3 gate, CH4 lift; the receiver's gyro off."
+
+[[buy]]
+part = "Battery 3S 1500 mAh, XT60 (owner's Helicox)"
+qty = 1
+shop = "own"
+ref = "Helicox 3S 1500 mAh 30C, XT60"
+status = "have"
+note = "You have two; one runs the tug for well over half an hour."
+
+[[buy]]
+part = "XT60 plug, ESC side (for the ESC's battery lead)"
+qty = 1
+shop = "minirc"
+ref = "Wiring-Connectors-Switches.md: Plug XT60, ESC (speed controller) side"
+price_thb = 25
+status = "choose"
+
+[[buy]]
+part = "Screws and nuts: M3 × 8-20 (body, mounts), M4 × 40 (front axles, lift pivot), nylon lock nuts, washers"
+qty = 1
+shop = "elsewhere"
+price_thb = 150
+status = "choose"
+note = "Hardware store; the price is an estimate."
+
+[[buy]]
+part = "AA batteries for the transmitter, pack of 4"
+qty = 1
+shop = "elsewhere"
+price_thb = 60
+status = "choose"
+note = "Check the RC4GS V3 box for what it takes; the price is an estimate."

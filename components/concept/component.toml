@@ -1,0 +1,28 @@
+# One printed part: components/<part name>/component.toml (print-centre/docs/format.md, section 3).
+# status is one of: not-started, measuring, design, review, test-print, approved, fitted
+
+name = "Concept: whole tug"
+category = "Reference"
+order = 10
+status = "review"
+revision = 1
+material = "ASA"
+summary = "The whole towbarless tug at its proposed size (400 × 220 mm, about 1:18), with the RC 757's nose at 1:25 to check clearances. It shows the layout, the lift and the gate, and works out the weight, the grip and the budget. Reference only: nothing here gets ordered."
+
+needs_first = [
+  "The weights of the aircraft to tow (2-5 kg) and, if you can, how much sits on the nose wheel: stand the nose wheel on one kitchen scale and the main wheels on another.",
+  "On the 787 (and the 757 once built): the belly's height beside the nose gear, the nose tip's height, and the distance from the nose tip to the nose axle.",
+  "Nose wheel sizes of any other aircraft the tug should take: diameter, and the width across the wheels.",
+]
+questions = [
+  "Approve the layout? A full-width front section with the cab on its front-left corner and two side beams beside the open end; rear-wheel drive, front-wheel steering; 400 × 220 mm, 130 mm to the cab roof.",
+  "Approve the catch? A round cup that lifts the nose wheels 15 mm, and a gate that swings down behind them. There's no clamp, so the aircraft's nose steering servo is never forced round.",
+  "Is about 1:18 right for the look? It's larger than the airliners (1:25 and 1:36) because the cab has to stay clear of the 757's nose, which is 236 mm ahead of its nose wheels, and the drive has to fit beside the opening.",
+  "Mostly tarmac or concrete, or grass too? On grass the tug needs more ballast or a gentler start.",
+]
+decisions = [
+  "29 Nov 2026: towbarless, lifting the nose wheels, not gripping them (owner: no risk of scraping the nose gear).",
+  "29 Nov 2026: semi-scale airport tug: the general shape, functional, easy to build; under 7,000 baht including the prints (owner).",
+  "29 Nov 2026: a car-style radio of its own, so the X20RS stays with the aircraft while towing (owner).",
+  "29 Nov 2026: bought PU wheels, not printed tyres (owner left it open). Four cost 280 baht at Mini RC and grip better; four printed TPU tyres would be about 100 g, over 1,000 baht at the shop's rate.",
+]

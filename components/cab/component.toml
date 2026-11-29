@@ -1,0 +1,19 @@
+# One printed part: components/<part name>/component.toml (print-centre/docs/format.md, section 3).
+# status is one of: not-started, measuring, design, review, test-print, approved, fitted
+
+name = "Cab"
+category = "Body"
+order = 10
+status = "not-started"
+revision = 0
+material = "ASA"
+summary = "The semi-scale cab on the front-left corner, with open windows. It screws to the deck and lifts off. About 76 × 58 × 60 mm, a hollow 0.8 mm shell printed roof down."
+
+needs_first = [
+  "The concept approved.",
+]
+questions = [
+  "Which of your photos should the cab and body follow? Photos 1, 2 and 5 are towbarless tugs like this one; 3 and 4 use a towbar.",
+  "Clear windows (thin clear plastic glued in behind the openings) or open ones?",
+]
+decisions = []

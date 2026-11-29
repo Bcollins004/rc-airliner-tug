@@ -1,0 +1,33 @@
+# One printed part: components/<part name>/component.toml (print-centre/docs/format.md, section 3).
+# status is one of: not-started, measuring, design, review, test-print, approved, fitted
+
+name = "Side beams"
+category = "Chassis"
+order = 20
+status = "not-started"
+revision = 0
+material = "ASA"
+summary = "Two beams, one each side of the open end. Each holds a worm gearmotor that drives its rear wheel, and steel ballast over the rear axle. They bolt to the front section's rear face. About 130 × 60 × 58 mm each, a mirrored pair."
+
+needs_first = [
+  "The concept approved.",
+  "The gearmotors in hand: measure the gearbox, motor, shaft and mounting holes.",
+]
+questions = []
+decisions = []
+
+[[buy]]
+part = "Worm gearmotor 12 V, about 200 rpm, 6 mm D shaft (JGY-370 type)"
+qty = 2
+shop = "elsewhere"
+price_thb = 300
+status = "choose"
+note = "Neither shop has geared motors: an electronics or robot shop, Lazada or Shopee. The price is an estimate."
+
+[[buy]]
+part = "Steel ballast, about 1 kg: stick-on wheel balance weights from a tyre shop, or cut steel bar"
+qty = 1
+shop = "elsewhere"
+price_thb = 100
+status = "choose"
+note = "Weight on the driven wheels is what lets the tug pull; the price is an estimate."

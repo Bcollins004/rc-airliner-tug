@@ -36,8 +36,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 COMPONENTS = os.path.join(ROOT, "components")
 
 STATUSES = ("not-started", "measuring", "design", "review", "test-print", "approved", "fitted")
-CATEGORY_ORDER = ("Reference", "Fuselage", "Wings", "Tail", "Motor mast", "Flight controls", "Landing gear",
-                  "Structure", "Electronics", "Test prints")
+CATEGORY_ORDER = ("Reference", "Chassis", "Body", "Cradle", "Wheels and steering", "Electronics", "Test prints")
 
 # Chalawan3D (Bangkok): Bambu Lab H2S / P1S / A2L. The order form offers only layers 0.08 / 0.16 /
 # 0.24 mm and infill 10 / 25 / 50 / 80 %; walls go in the order notes. Largest part 340 x 320 x 340

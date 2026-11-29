@@ -1,0 +1,43 @@
+# One printed part: components/<part name>/component.toml (print-centre/docs/format.md, section 3).
+# status is one of: not-started, measuring, design, review, test-print, approved, fitted
+
+name = "Lift arm, cup and gate"
+category = "Cradle"
+order = 10
+status = "not-started"
+revision = 0
+material = "ASA"
+summary = "The lift arm pivots inside the front section and carries the round nose wheel cup into the opening. One servo lifts the cup 15 mm through a pushrod; a second swings a gate down behind the nose wheels. Planned: the lift locks over centre when raised, so bumps don't load the servo, and the gate's free end drops into a slot so the pull doesn't either."
+
+needs_first = [
+  "The concept approved.",
+  "Nose wheel sizes of every aircraft it should take. The cup is sized for the AL37's twin 43.7 mm wheels, 43.5 mm across.",
+]
+questions = [
+  "One cup sized for the largest nose wheel, or a cup per aircraft that swaps with two screws?",
+]
+decisions = []
+
+[[buy]]
+part = "Lift servo Tower Pro MG946R, metal gears, 13 kg·cm at 6 V"
+qty = 1
+shop = "minirc"
+ref = "Servos.md: Tower Pro MG946R"
+price_thb = 400
+status = "choose"
+
+[[buy]]
+part = "Gate servo JX PDI-1109MG, metal gears, 9 g class"
+qty = 1
+shop = "minirc"
+ref = "Servos.md: JX PDI-1109MG digital"
+price_thb = 200
+status = "choose"
+
+[[buy]]
+part = "Pushrod wire 2.0 mm, threaded both ends, with clevis, 1 m (lift link)"
+qty = 1
+shop = "minirc"
+ref = "Hardware-Linkages-Landing-Gear.md: Pushrod wire 2.0 mm, threaded both ends, with clevis (as in red frame)"
+price_thb = 35
+status = "choose"
