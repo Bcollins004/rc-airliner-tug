@@ -2,7 +2,7 @@
 
 A semi-scale RC **towbarless aircraft tug**, styled after the Goldhofer AST-2, that tows the RC airliners (2-5 kg: the Windrider 787, the RC 757) by lifting their nose wheels. It has its own car-style radio, so the aircraft's X20RS stays with the aircraft while towing. Printed in ASA by Chalawan 3D (Bangkok); target under 7,000 baht, prints included.
 
-**Status (29 Nov 2026):** concept revision 3, restyled after the **Goldhofer AST-2** (older generation), is waiting for the owner's review. The mechanics, the layout's working parts and the parts to buy are as approved. Open it in Print Centre (or `docs/viewer.html`) under **Concept: whole tug**; the references are in `components/concept/references.md`.
+**Status (29 Nov 2026):** concept revision 3, styled after the **Goldhofer AST-2** (older generation), is approved; the parts can be bought, and the front section is designed next. The mechanics, the layout's working parts and the parts to buy are as approved. Open it in Print Centre (or `docs/viewer.html`) under **Concept: whole tug**; the references are in `components/concept/references.md`.
 
 ## The concept in brief
 

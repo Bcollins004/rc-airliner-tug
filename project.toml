@@ -4,9 +4,9 @@
 # the app collects them, so don't repeat them under waiting.
 
 name = "RC Airliner Tug"
-phase = "Concept for review"
-status = "Concept rev 3 after the Goldhofer AST-2: wide cab, flush sides, two ramps; 495 × 220 mm, about 8,550 baht."
-next = "Owner reviews the Goldhofer look; the parts can be bought meanwhile. Then the front section design."
+phase = "Design"
+status = "Concept rev 3 approved 29 Nov 2026: Goldhofer AST-2 look, 495 × 220 mm, about 8,550 baht. Parts can be bought."
+next = "Buy the parts on the To buy list; meanwhile design the front section from the makers' sizes."
 waiting = []
 
 # Parts the whole project needs. Parts for one component are in its component.toml.

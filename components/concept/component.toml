@@ -4,7 +4,7 @@
 name = "Concept: whole tug"
 category = "Reference"
 order = 10
-status = "review"
+status = "approved"
 revision = 3
 material = "ASA"
 summary = "The whole towbarless tug, styled after the Goldhofer AST-2 (older generation): 495 × 220 mm, about 1:17, with the RC 757's nose at 1:25 to check clearances. It shows the layout, the lift and the gate, and works out the weight, the grip and the budget. Reference only: nothing here gets ordered."
@@ -14,9 +14,7 @@ needs_first = [
   "On the 787 (and the 757 once built): the belly's height beside the nose gear, the nose tip's height, and the distance from the nose tip to the nose axle.",
   "Nose wheel sizes of any other aircraft the tug should take: diameter, and the width across the wheels.",
 ]
-questions = [
-  "Approve the Goldhofer AST-2 look (revision 3, with the wider cab and flush sides)? It is 495 mm long (was 400); the prints cost more (see the Budget table), which the owner accepts for the geometry.",
-]
+questions = []
 decisions = [
   "29 Nov 2026: towbarless, lifting the nose wheels, not gripping them (owner: no risk of scraping the nose gear).",
   "29 Nov 2026: semi-scale airport tug: the general shape, functional, easy to build; under 7,000 baht including the prints (owner).",
@@ -32,4 +30,5 @@ decisions = [
   "29 Nov 2026: the side panels run flush the whole length; the rear wheels sit in arches at the back of the sides, under the mudguards, with the lamp boxes behind (owner: the beams stepping in looked wrong).",
   "29 Nov 2026: geometry first; a higher print cost is fine (owner).",
   "29 Nov 2026: two ramps, one on each beam, with a lower floor between them, as on the AST-2. The lift servo lies on its side under the floor and the battery sits beside the lift arm (Claude, under the owner's geometry-first decision).",
+  "29 Nov 2026: concept revision 3 approved as built (owner): the Goldhofer AST-2 look with the wide cab, flush sides and two ramps. The cab keeps its length (0.21 L), ahead of the front wheel arch.",
 ]
